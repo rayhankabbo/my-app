@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Costing System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select, button {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            max-width: 300px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            margin: 5px;
+            min-width: 120px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .btn-success { background: #28a745; }
+        .btn-success:hover { background: #1e7e34; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover { background: #c82333; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-secondary { background: #6b7280; }
+        .btn-secondary:hover { background: #4b5563; }
+        .btn-full { width: 100%; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+        .entry-card {
+            background: white;
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+        .entry-header {
+            background: #e3f2fd;
+            padding: 10px;
+            margin: -15px -15px 15px -15px;
+            border-radius: 4px 4px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cost-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        .table tbody tr:hover {
+            background: #f9fafb;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #e8f5e8, #d4edda);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .summary-item {
+            display: inline-block;
+            margin: 10px 20px;
+            text-align: center;
+        }
+        .summary-label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .summary-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .hidden { display: none; }
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+        .alert {
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+        }
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            cursor: pointer;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        .nav-tab.active {
+            background: white;
+            border-bottom: 2px solid white;
+            font-weight: bold;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .login-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .demo-info {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .flex {
+            display: flex;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .items-center {
+            align-items: center;
+        }
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            .nav-tabs {
+                flex-direction: column;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // Global variables - In-memory storage (works in Claude.ai artifacts)
+        let currentUser = null;
+        let activeTab = 'login';
+        let showAddProcessModal = false;
+        let showAddMaterialModal = false;
+        let showAddPartyModal = false;
+
+        // Data storage - Now using pure JavaScript objects (in-memory)
+        let appData = {
+            partyName: '',
+            programNumber: '',
+            entryDate: new Date().toISOString().split('T')[0],
+            shift: 'Day',
+            processName: '',
+            fabricQuality: '',
+            processType: '',
+            remarks: '',
+            factoryOverhead: 5,
+            entries: [],
+            parties: ["Adiyan Trading", "Adrity Bastralay", "Ayra Fabrics", "B.L Cloth Store"],
+            processes: ['D-sizing', 'Jambu Ziger', 'Dry Cylinder', 'Masrise', 'Jiggar(Dyeing)', 
+                'Jiggar(White)', 'Z-dyeing', 'Flatbad-1', 'Flatbad-2', 'Flatbad-3', 
+                'Rotary-1', 'Rotary-2', 'Rotary-3', 'Loop Stream', 'Stenter-1', 
+                'Stenter-2', 'Stenter-3', 'Loop Wash', 'Super Wash', 'House Wash', 
+                'Calender-1', 'Calender-2', 'Calender-3', 'Folding'],
+            fabricQualities: ['Voile 40x50', 'Voile 50x50', 'Voile 50x60', 'Voile 60x80', 'Voile 80x80', 'Viscos 40x40'],
+            processTypes: ['Light', 'Mid', 'Deep'],
+            materials: {
+                'D-sizing': [
+                    { name: 'Starch', rate: 45 },
+                    { name: 'Caustic Soda', rate: 85 }
+                ],
+                'Jiggar(Dyeing)': [
+                    { name: 'Reactive Dye', rate: 450 },
+                    { name: 'Salt', rate: 25 }
+                ],
+                'Jambu Ziger': [
+                    { name: 'Hydrogen Peroxide', rate: 120 },
+                    { name: 'Stabilizer', rate: 95 }
+                ]
+            },
+            savedRecords: []
+        };
+
+        let productionEntries = [];
+
+        // Simple functions
+        function testFunction() {
+            alert('✅ SUCCESS! JavaScript is working!\n\nData is now stored in memory during this session.');
+            console.log('✅ Test successful - app is working with in-memory storage!');
+        }
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                currentUser = { username: 'admin', role: 'admin' };
+                activeTab = 'costing';
+                render();
+            } else {
+                alert('Invalid credentials! Use: admin / admin123');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            activeTab = 'login';
+            render();
+        }
+
+        function setTab(tab) {
+            activeTab = tab;
+            render();
+        }
+
+        function updateData(field, value) {
+            appData[field] = value;
+            render();
+        }
+
+        // Process Management
+        function showAddProcessForm() {
+            console.log('showAddProcessForm called');
+            showAddProcessModal = true;
+            render();
+            setTimeout(() => {
+                const input = document.getElementById('newProcessName');
+                if (input) input.focus();
+            }, 100);
+        }
+
+        function addProcess() {
+            console.log('addProcess called');
+            const processName = document.getElementById('newProcessName').value.trim();
+            
+            if (!processName) {
+                alert('Please enter a process name');
+                return;
+            }
+
+            if (appData.processes.includes(processName)) {
+                alert('This process already exists');
+                return;
+            }
+
+            appData.processes.push(processName);
+            showAddProcessModal = false;
+            alert('✅ Process "' + processName + '" added successfully!\n\nNote: Data is stored in memory for this session.');
+            render();
+        }
+
+        function editProcess(oldName) {
+            const newName = prompt('Edit process name:', oldName);
+            if (!newName || newName.trim() === oldName) return;
+
+            if (appData.processes.includes(newName.trim())) {
+                alert('This process name already exists');
+                return;
+            }
+
+            const index = appData.processes.indexOf(oldName);
+            if (index !== -1) {
+                appData.processes[index] = newName.trim();
+            }
+
+            // Update materials
+            if (appData.materials[oldName]) {
+                appData.materials[newName.trim()] = appData.materials[oldName];
+                delete appData.materials[oldName];
+            }
+
+            alert('✅ Process updated successfully!');
+            render();
+        }
+
+        function deleteProcess(processName) {
+            if (!confirm('Delete "' + processName + '"?\n\nThis will also remove all associated materials.')) {
+                return;
+            }
+
+            appData.processes = appData.processes.filter(p => p !== processName);
+            if (appData.materials[processName]) {
+                delete appData.materials[processName];
+            }
+
+            alert('✅ Process deleted successfully!');
+            render();
+        }
+
+        function cancelAddProcess() {
+            showAddProcessModal = false;
+            render();
+        }
+
+        // Material Management
+        function showAddMaterialForm() {
+            console.log('showAddMaterialForm called');
+            
+            if (appData.processes.length === 0) {
+                alert('⚠️ No processes available!\n\nPlease add processes first in the Process Setup tab.');
+                return;
+            }
+
+            showAddMaterialModal = true;
+            render();
+            setTimeout(() => {
+                const select = document.getElementById('materialProcess');
+                if (select) select.focus();
+            }, 100);
+        }
+
+        function addMaterial() {
+            console.log('addMaterial called');
+            const processName = document.getElementById('materialProcess').value;
+            const materialName = document.getElementById('materialName').value.trim();
+            const materialRate = parseFloat(document.getElementById('materialRate').value);
+
+            if (!processName) {
+                alert('Please select a process');
+                return;
+            }
+
+            if (!materialName) {
+                alert('Please enter material name');
+                return;
+            }
+
+            if (!materialRate || materialRate <= 0) {
+                alert('Please enter a valid rate');
+                return;
+            }
+
+            if (!appData.materials[processName]) {
+                appData.materials[processName] = [];
+            }
+
+            appData.materials[processName].push({
+                name: materialName,
+                rate: materialRate
+            });
+
+            showAddMaterialModal = false;
+            alert('✅ Material "' + materialName + '" added to ' + processName + ' successfully!');
+            render();
+        }
+
+        function cancelAddMaterial() {
+            showAddMaterialModal = false;
+            render();
+        }
+
+        function editMaterial(processName, materialIndex) {
+            const material = appData.materials[processName][materialIndex];
+            if (!material) return;
+
+            const newName = prompt('Edit material name:', material.name);
+            if (!newName || newName.trim() === '') return;
+
+            const newRate = prompt('Edit material rate (৳/kg):', material.rate);
+            if (!newRate || isNaN(parseFloat(newRate)) || parseFloat(newRate) <= 0) return;
+
+            // Update the material
+            appData.materials[processName][materialIndex] = {
+                name: newName.trim(),
+                rate: parseFloat(newRate)
+            };
+
+            alert('Material updated successfully!');
+            render();
+        }
+
+        function deleteMaterial(processName, materialIndex) {
+            const material = appData.materials[processName][materialIndex];
+            if (!material) return;
+
+            if (!confirm(`Delete material "${material.name}"?\n\nThis action cannot be undone.`)) {
+                return;
+            }
+
+            // Remove the material from the array
+            appData.materials[processName].splice(materialIndex, 1);
+
+            alert('Material deleted successfully!');
+            render();
+        }
+
+        function handleMaterialAction(action, processName, materialIndex) {
+            if (action === 'edit') {
+                editMaterial(processName, materialIndex);
+            } else if (action === 'delete') {
+                deleteMaterial(processName, materialIndex);
+            }
+        }
+
+        // Production Entry Management
+        function addProductionEntry() {
+            productionEntries.push({
+                id: Date.now(),
+                processName: '',
+                productionQty: 0,
+                materials: []
+            });
+            render();
+        }
+
+        function removeProductionEntry(id) {
+            if (confirm('Delete this entry?')) {
+                productionEntries = productionEntries.filter(e => e.id !== id);
+                render();
+            }
+        }
+
+        function updateEntry(id, field, value) {
+            const entry = productionEntries.find(e => e.id === id);
+            if (entry) {
+                entry[field] = value;
+                if (field === 'processName') {
+                    entry.materials = (appData.materials[value] || []).map(m => ({
+                        ...m, consumptionQty: 0, amount: 0
+                    }));
+                }
+                render();
+            }
+        }
+
+        function updateMaterial(entryId, materialIndex, consumption) {
+            const entry = productionEntries.find(e => e.id === entryId);
+            if (entry && entry.materials[materialIndex]) {
+                const material = entry.materials[materialIndex];
+                material.consumptionQty = parseFloat(consumption) || 0;
+                material.amount = material.consumptionQty * material.rate;
+                render();
+            }
+        }
+
+        // Calculations
+        function calculateEntryTotals(entry) {
+            const totalAmount = entry.materials.reduce((sum, m) => sum + (m.amount || 0), 0);
+            const overhead = (totalAmount * appData.factoryOverhead) / 100;
+            const totalCost = totalAmount + overhead;
+            const costPerYard = entry.productionQty > 0 ? totalCost / entry.productionQty : 0;
+            return { totalAmount, overhead, totalCost, costPerYard };
+        }
+
+        function calculateGrandTotals() {
+            let totalRaw = 0, totalOverhead = 0, totalProduction = 0;
+            productionEntries.forEach(entry => {
+                const totals = calculateEntryTotals(entry);
+                totalRaw += totals.totalAmount;
+                totalOverhead += totals.overhead;
+                totalProduction += entry.productionQty || 0;
+            });
+            const grandTotal = totalRaw + totalOverhead;
+            const avgCostPerYard = totalProduction > 0 ? grandTotal / totalProduction : 0;
+            return { totalRaw, totalOverhead, grandTotal, totalProduction, avgCostPerYard };
+        }
+
+        // Save Record - Now works properly with in-memory storage
+        function saveRecord() {
+            if (!appData.partyName || !appData.programNumber || !appData.fabricQuality || !appData.processType || productionEntries.length === 0) {
+                alert('Please fill all required fields (Party Name, Program Number, Fabric Quality, Process Type) and add production entries');
+                return;
+            }
+
+            const record = {
+                id: Date.now(),
+                partyName: appData.partyName,
+                programNumber: appData.programNumber,
+                entryDate: appData.entryDate,
+                shift: appData.shift,
+                processName: appData.processName,
+                fabricQuality: appData.fabricQuality,
+                processType: appData.processType,
+                remarks: appData.remarks,
+                factoryOverhead: appData.factoryOverhead,
+                productionEntries: [...productionEntries],
+                grandTotals: calculateGrandTotals(),
+                savedAt: new Date().toLocaleString()
+            };
+
+            appData.savedRecords.push(record);
+            
+            // Reset form
+            appData.partyName = '';
+            appData.programNumber = '';
+            appData.entryDate = new Date().toISOString().split('T')[0];
+            appData.shift = 'Day';
+            appData.processName = '';
+            appData.fabricQuality = '';
+            appData.processType = '';
+            appData.remarks = '';
+            productionEntries = [];
+            
+            alert('Record saved successfully!\n\nNote: Data persists during this session only.');
+            render();
+        }
+
+        // Export functions - Now exports in-memory data
+        function exportData() {
+            const exportObj = {
+                parties: appData.parties,
+                processes: appData.processes,
+                materials: appData.materials,
+                records: appData.savedRecords,
+                exportDate: new Date().toISOString(),
+                note: "Exported from Claude.ai artifact - in-memory storage"
+            };
+
+            const dataStr = JSON.stringify(exportObj, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'production-backup-' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Party management
+        function showAddPartyForm() {
+            showAddPartyModal = true;
+            render();
+            setTimeout(() => {
+                const input = document.getElementById('newPartyName');
+                if (input) input.focus();
+            }, 100);
+        }
+
+        function addParty() {
+            const partyName = document.getElementById('newPartyName').value.trim();
+            
+            if (!partyName) {
+                alert('Please enter a party name');
+                return;
+            }
+
+            if (appData.parties.includes(partyName)) {
+                alert('This party already exists');
+                return;
+            }
+
+            appData.parties.push(partyName);
+            appData.partyName = partyName;
+            showAddPartyModal = false;
+            alert('✅ Party "' + partyName + '" added successfully!');
+            render();
+        }
+
+        function cancelAddParty() {
+            showAddPartyModal = false;
+            render();
+        }
+
+        // Render functions
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (!currentUser) {
+                app.innerHTML = renderLogin();
+            } else {
+                app.innerHTML = renderMainApp();
+            }
+
+            attachEvents();
+        }
+
+        function attachEvents() {
+            // No form events needed anymore - using direct button clicks
+        }
+
+        function renderLogin() {
+            return `
+                <div class="login-container">
+                    <h1 class="login-title">Production Costing</h1>
+                    <div>
+                        <div class="input-group">
+                            <label>Username:</label>
+                            <input type="text" id="username" placeholder="Enter username" value="admin">
+                        </div>
+                        <div class="input-group">
+                            <label>Password:</label>
+                            <input type="password" id="password" placeholder="Enter password" value="admin123">
+                        </div>
+                        <button onclick="login()" class="btn-full">Login</button>
+                    </div>
+                    
+                    <div class="demo-info">
+                        <strong>Demo Login:</strong><br>
+                        Username: <strong>admin</strong><br>
+                        Password: <strong>admin123</strong>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMainApp() {
+            return `
+                <div class="container">
+                    <div class="text-center mb-20">
+                        <h1>🏭 Production Costing System</h1>
+                        <p>Welcome, ${currentUser.username} | 
+                        <button onclick="exportData()" class="btn-success">📄 Export Data</button>
+                        <button onclick="logout()" class="btn-danger">Logout</button></p>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Session Storage:</strong> Data is stored in memory during this session only. Use "Export Data" to save your work permanently.
+                    </div>
+
+                    <div class="nav-tabs">
+                        <div class="nav-tab ${activeTab === 'costing' ? 'active' : ''}" onclick="setTab('costing')">Costing</div>
+                        <div class="nav-tab ${activeTab === 'processes' ? 'active' : ''}" onclick="setTab('processes')">Process Setup</div>
+                        <div class="nav-tab ${activeTab === 'materials' ? 'active' : ''}" onclick="setTab('materials')">Materials</div>
+                        <div class="nav-tab ${activeTab === 'database' ? 'active' : ''}" onclick="setTab('database')">Database</div>
+                        <div class="nav-tab ${activeTab === 'reports' ? 'active' : ''}" onclick="setTab('reports')">Reports</div>
+                    </div>
+
+                    ${renderContent()}
+                    ${renderModals()}
+                </div>
+            `;
+        }
+
+        function renderContent() {
+            switch(activeTab) {
+                case 'costing': return renderCosting();
+                case 'processes': return renderProcesses();
+                case 'materials': return renderMaterials();
+                case 'database': return renderDatabase();
+                case 'reports': return renderReports();
+                default: return '';
+            }
+        }
+
+        function renderCosting() {
+            const grandTotals = calculateGrandTotals();
+            
+            return `
+                <div class="card">
+                    <h2>Production Information</h2>
+                    <div class="grid">
+                        <div class="input-group">
+                            <label>Party Name *</label>
+                            <select onchange="updateData('partyName', this.value)">
+                                <option value="">Select Party</option>
+                                ${appData.parties.map(p => 
+                                    `<option value="${p}" ${appData.partyName === p ? 'selected' : ''}>${p}</option>`
+                                ).join('')}
+                            </select>
+                            <button onclick="showAddPartyForm()" class="btn-warning" style="margin-top: 5px;">Add New Party</button>
+                        </div>
+                        <div class="input-group">
+                            <label>Program Number *</label>
+                            <input type="text" value="${appData.programNumber}" 
+                                   onchange="updateData('programNumber', this.value)"
+                                   placeholder="Enter program number">
+                        </div>
+                        <div class="input-group">
+                            <label>Entry Date *</label>
+                            <input type="date" value="${appData.entryDate}" 
+                                   onchange="updateData('entryDate', this.value)"
+                                   style="max-width: 200px;">
+                        </div>
+                        <div class="input-group">
+                            <label>Shift *</label>
+                            <select onchange="updateData('shift', this.value)" style="max-width: 150px;">
+                                <option value="Day" ${appData.shift === 'Day' ? 'selected' : ''}>Day Shift</option>
+                                <option value="Night" ${appData.shift === 'Night' ? 'selected' : ''}>Night Shift</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Fabric Quality (FQ) *</label>
+                            <select onchange="updateData('fabricQuality', this.value)">
+                                <option value="">Select Fabric Quality</option>
+                                ${appData.fabricQualities.map(fq => 
+                                    `<option value="${fq}" ${appData.fabricQuality === fq ? 'selected' : ''}>${fq}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Process Type *</label>
+                            <select onchange="updateData('processType', this.value)" style="max-width: 150px;">
+                                <option value="">Select Process Type</option>
+                                ${appData.processTypes.map(pt => 
+                                    `<option value="${pt}" ${appData.processType === pt ? 'selected' : ''}>${pt}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Main Process *</label>
+                            <select onchange="updateData('processName', this.value)">
+                                <option value="">Select Main Process</option>
+                                ${appData.processes.map(process => 
+                                    `<option value="${process}" ${appData.processName === process ? 'selected' : ''}>${process}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Factory Overhead (%)</label>
+                            <input type="number" value="${appData.factoryOverhead}" 
+                                   onchange="updateData('factoryOverhead', parseFloat(this.value) || 0)"
+                                   step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group" style="margin-top: 20px;">
+                        <label>Remarks</label>
+                        <textarea 
+                            onchange="updateData('remarks', this.value)"
+                            placeholder="Enter any remarks, notes, or special instructions..."
+                            rows="3"
+                            style="width: 100%; max-width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; resize: vertical;"
+                        >${appData.remarks}</textarea>
+                    </div>
+                </div>
+
+                <div class="text-center mt-20 mb-20">
+                    <button onclick="addProductionEntry()" class="btn-success">Add Production Entry</button>
+                    ${productionEntries.length > 0 ? '<button onclick="saveRecord()" class="btn-success">Save Record</button>' : ''}
+                </div>
+
+                ${productionEntries.map((entry, index) => renderEntry(entry, index)).join('')}
+
+                ${productionEntries.length > 0 ? renderSummary(grandTotals) : ''}
+            `;
+        }
+
+        function renderEntry(entry, index) {
+            const entryTotals = calculateEntryTotals(entry);
+            
+            return `
+                <div class="entry-card">
+                    <div class="entry-header">
+                        <h3>Production Entry #${index + 1}</h3>
+                        <div>
+                            <span class="cost-display">৳${entryTotals.totalCost.toFixed(2)} | ৳${entryTotals.costPerYard.toFixed(2)}/yard</span>
+                            <button onclick="removeProductionEntry(${entry.id})" class="btn-danger" style="margin-left: 10px;">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="input-group">
+                            <label>Process Name</label>
+                            <select onchange="updateEntry(${entry.id}, 'processName', this.value)">
+                                <option value="">Select Sub-Process</option>
+                                ${appData.processes.map(process => 
+                                    `<option value="${process}" ${entry.processName === process ? 'selected' : ''}>${process}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Production Quantity (Yards)</label>
+                            <input type="number" value="${entry.productionQty || 0}" 
+                                   onchange="updateEntry(${entry.id}, 'productionQty', parseFloat(this.value) || 0)">
+                        </div>
+                    </div>
+
+                    ${entry.materials.length > 0 ? `
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Rate (৳/kg)</th>
+                                    <th>Consumption (kg)</th>
+                                    <th>Amount (৳)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${entry.materials.map((material, mIndex) => `
+                                    <tr>
+                                        <td>${material.name}</td>
+                                        <td>৳${material.rate}</td>
+                                        <td>
+                                            <input type="number" step="0.01" value="${material.consumptionQty || 0}"
+                                                   onchange="updateMaterial(${entry.id}, ${mIndex}, this.value)"
+                                                   style="width: 80px;">
+                                        </td>
+                                        <td><strong>৳${(material.amount || 0).toFixed(2)}</strong></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                            <tfoot style="background: #f8f9fa;">
+                                <tr>
+                                    <td colspan="3"><strong>Total Cost:</strong></td>
+                                    <td><strong style="color: #28a745;">৳${entryTotals.totalCost.toFixed(2)}</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    ` : `
+                        <div class="alert alert-info">
+                            ${entry.processName ? 'No materials found for this process' : 'Select a process to load materials'}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderSummary(totals) {
+            return `
+                <div class="summary-box">
+                    <h2>📊 Grand Total Summary</h2>
+                    <div class="summary-item">
+                        <span class="summary-label">Raw Material Cost</span>
+                        <span class="summary-value" style="color: #007bff;">৳${totals.totalRaw.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Factory Overhead</span>
+                        <span class="summary-value" style="color: #ffc107;">৳${totals.totalOverhead.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Grand Total</span>
+                        <span class="summary-value" style="color: #28a745;">৳${totals.grandTotal.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Total Production</span>
+                        <span class="summary-value" style="color: #6f42c1;">${totals.totalProduction} yards</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Cost/Yard</span>
+                        <span class="summary-value" style="color: #dc3545;">৳${totals.avgCostPerYard.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProcesses() {
+            return `
+                <div class="card">
+                    <div class="flex justify-between items-center mb-20">
+                        <h2>Process Setup & Management</h2>
+                        <div>
+                            <button onclick="testFunction()" class="btn-secondary">Test</button>
+                            <button onclick="showAddProcessForm()" class="btn-success">Add New Process</button>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>Process Management:</strong> Add, edit, or delete processes. Materials associated with deleted processes will also be removed.
+                    </div>
+
+                    <div class="alert alert-success">
+                        <strong>Quick Test:</strong> 
+                        <button onclick="testAddProcess()" class="btn-warning" style="margin-left: 10px;">Test Add Process</button>
+                        <span style="margin-left: 10px;">Click to test if adding processes works</span>
+                    </div>
+
+                    ${appData.processes.length === 0 ? 
+                        '<div class="alert alert-success">No processes available. Click "Add New Process" to start.</div>' :
+                        `<div class="grid">
+                            ${appData.processes.map(process => `
+                                <div class="card" style="border: 2px solid #007bff;">
+                                    <h4 style="color: #007bff; margin-bottom: 10px;">${process}</h4>
+                                    <p style="color: #666; font-size: 12px; margin-bottom: 15px;">
+                                        ${(appData.materials[process] || []).length} materials assigned
+                                    </p>
+                                    
+                                    <div style="display: flex; gap: 5px;">
+                                        <button onclick="editProcess('${process}')" class="btn-warning" style="flex: 1; padding: 5px; font-size: 12px;">
+                                            Edit
+                                        </button>
+                                        <button onclick="deleteProcess('${process}')" class="btn-danger" style="flex: 1; padding: 5px; font-size: 12px;">
+                                            Delete
+                                        </button>
+                                    </div>
+                                    
+                                    ${(appData.materials[process] || []).length > 0 ? `
+                                        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+                                            <p style="font-size: 12px; color: #666; margin-bottom: 5px;"><strong>Materials:</strong></p>
+                                            ${(appData.materials[process] || []).slice(0, 2).map(material => 
+                                                `<div style="font-size: 11px; color: #555;">• ${material.name} (৳${material.rate}/kg)</div>`
+                                            ).join('')}
+                                            ${(appData.materials[process] || []).length > 2 ? 
+                                                `<div style="font-size: 11px; color: #999;">... and ${(appData.materials[process] || []).length - 2} more</div>` : ''
+                                            }
+                                        </div>
+                                    ` : `
+                                        <div style="margin-top: 10px; padding: 8px; background: #fff3cd; border-radius: 4px; font-size: 11px; color: #856404;">
+                                            No materials assigned
+                                        </div>
+                                    `}
+                                </div>
+                            `).join('')}
+                        </div>`
+                    }
+
+                    <div class="mt-20" style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h3>Statistics</h3>
+                        <p><strong>Total Processes:</strong> ${appData.processes.length}</p>
+                        <p><strong>With Materials:</strong> ${appData.processes.filter(p => (appData.materials[p] || []).length > 0).length}</p>
+                        <p><strong>Total Materials:</strong> ${Object.values(appData.materials).reduce((sum, materials) => sum + materials.length, 0)}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function testAddProcess() {
+            const testName = 'Test Process ' + Date.now();
+            appData.processes.push(testName);
+            alert('Test process added: ' + testName);
+            render();
+        }
+
+        function renderMaterials() {
+            return `
+                <div class="card">
+                    <div class="flex justify-between items-center mb-20">
+                        <h2>Raw Material Management</h2>
+                        <div>
+                            <button onclick="testFunction()" class="btn-secondary">Test</button>
+                            <button onclick="showAddMaterialForm()" class="btn-success">Add New Material</button>
+                        </div>
+                    </div>
+
+                    ${appData.processes.length === 0 ? 
+                        '<div class="alert alert-info">No processes available. Go to Process Setup tab to add processes first.</div>' :
+                        appData.processes.map((processName, processIndex) => `
+                            <div class="card">
+                                <h3>${processName}</h3>
+                                ${(appData.materials[processName] || []).length > 0 ? `
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Material Name</th>
+                                                <th>Rate (৳/kg)</th>
+                                                <th style="width: 140px;">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${(appData.materials[processName] || []).map((material, materialIndex) => `
+                                                <tr>
+                                                    <td>${material.name}</td>
+                                                    <td>৳${material.rate}</td>
+                                                    <td>
+                                                        <button onclick="handleMaterialAction('edit', '${processName.replace(/'/g, "\\'")}', ${materialIndex})" 
+                                                                class="btn-warning" 
+                                                                style="padding: 4px 8px; font-size: 12px; margin: 2px;">
+                                                            Edit
+                                                        </button>
+                                                        <button onclick="handleMaterialAction('delete', '${processName.replace(/'/g, "\\'")}', ${materialIndex})" 
+                                                                class="btn-danger" 
+                                                                style="padding: 4px 8px; font-size: 12px; margin: 2px;">
+                                                            Delete
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                ` : `
+                                    <p style="text-align: center; color: #666; padding: 20px;">No materials added for this process yet</p>
+                                `}
+                            </div>
+                        `).join('')
+                    }
+
+                    <div class="mt-20" style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <h3>Material Statistics</h3>
+                        <p><strong>Total Materials:</strong> ${Object.values(appData.materials).reduce((sum, materials) => sum + materials.length, 0)}</p>
+                        <p><strong>Processes with Materials:</strong> ${Object.keys(appData.materials).filter(process => appData.materials[process].length > 0).length}</p>
+                        <p><strong>Empty Processes:</strong> ${appData.processes.filter(process => !appData.materials[process] || appData.materials[process].length === 0).length}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Report state and functions
+        let reportFilters = {
+            reportType: 'summary',
+            dateFrom: '',
+            dateTo: '',
+            partyName: '',
+            fabricQuality: '',
+            processName: '',
+            processType: ''
+        };
+
+        function updateReportFilter(field, value) {
+            reportFilters[field] = value;
+            // Don't automatically render - wait for user to click Run Report
+        }
+
+        function runReport() {
+            const data = getFilteredReportData();
+            if (data.length === 0) {
+                currentReport = '<div class="alert alert-warning">No data found for the selected criteria. Please adjust filters or add more records.</div>';
+            } else {
+                currentReport = generateReport();
+            }
+            render(); // This will regenerate the report section
+        }
+
+        function clearReportFilters() {
+            reportFilters = {
+                reportType: 'summary',
+                dateFrom: '',
+                dateTo: '',
+                partyName: '',
+                fabricQuality: '',
+                processName: '',
+                processType: ''
+            };
+            render();
+        }
+
+        // Add report generation state
+        let currentReport = null;
+
+        function generateReport() {
+            const data = getFilteredReportData();
+            if (data.length === 0) {
+                alert('No data found for the selected criteria');
+                return;
+            }
+
+            switch(reportFilters.reportType) {
+                case 'summary':
+                    return generateSummaryReport(data);
+                case 'datewise':
+                    return generateDatewiseReport(data);
+                case 'partywise':
+                    return generatePartywiseReport(data);
+                case 'fabricwise':
+                    return generateFabricwiseReport(data);
+                case 'processwise':
+                    return generateProcesswiseReport(data);
+                case 'processtypewise':
+                    return generateProcessTypewiseReport(data);
+                default:
+                    return generateSummaryReport(data);
+            }
+        }
+
+        function getFilteredReportData() {
+            let tableRows = [];
+            
+            appData.savedRecords.forEach(record => {
+                if (record.productionEntries && record.productionEntries.length > 0) {
+                    record.productionEntries.forEach(entry => {
+                        if (entry.materials && entry.materials.length > 0) {
+                            entry.materials.forEach(material => {
+                                tableRows.push({
+                                    entryDate: record.entryDate,
+                                    partyName: record.partyName,
+                                    programNumber: record.programNumber,
+                                    shift: record.shift,
+                                    fabricQuality: record.fabricQuality || '-',
+                                    processType: record.processType || '-',
+                                    processName: entry.processName,
+                                    factoryOverhead: record.factoryOverhead,
+                                    productionQty: entry.productionQty || 0,
+                                    materialName: material.name,
+                                    rate: material.rate,
+                                    consumption: material.consumptionQty || 0,
+                                    amount: material.amount || 0,
+                                    remarks: record.remarks || ''
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Apply filters
+            return tableRows.filter(row => {
+                if (reportFilters.dateFrom && row.entryDate < reportFilters.dateFrom) return false;
+                if (reportFilters.dateTo && row.entryDate > reportFilters.dateTo) return false;
+                if (reportFilters.partyName && row.partyName !== reportFilters.partyName) return false;
+                if (reportFilters.fabricQuality && row.fabricQuality !== reportFilters.fabricQuality) return false;
+                if (reportFilters.processName && row.processName !== reportFilters.processName) return false;
+                if (reportFilters.processType && row.processType !== reportFilters.processType) return false;
+                return true;
+            });
+        }
+
+        function generateSummaryReport(data) {
+            const totalProduction = data.reduce((sum, row) => sum + row.productionQty, 0);
+            const totalAmount = data.reduce((sum, row) => sum + row.amount, 0);
+            const totalConsumption = data.reduce((sum, row) => sum + row.consumption, 0);
+
+            return `
+                <div class="card" style="border: 2px solid #28a745;">
+                    <h3>Summary Report</h3>
+                    <div class="grid">
+                        <div class="card">
+                            <h4>Production Summary</h4>
+                            <p><strong>Total Entries:</strong> ${data.length}</p>
+                            <p><strong>Total Production:</strong> ${totalProduction} yards</p>
+                            <p><strong>Total Amount:</strong> ৳${totalAmount.toFixed(2)}</p>
+                            <p><strong>Total Material Consumption:</strong> ${totalConsumption.toFixed(2)} kg</p>
+                        </div>
+                        <div class="card">
+                            <h4>Breakdown</h4>
+                            <p><strong>Unique Parties:</strong> ${[...new Set(data.map(row => row.partyName))].length}</p>
+                            <p><strong>Fabric Qualities Used:</strong> ${[...new Set(data.map(row => row.fabricQuality).filter(f => f !== '-'))].length}</p>
+                            <p><strong>Processes Used:</strong> ${[...new Set(data.map(row => row.processName))].length}</p>
+                            <p><strong>Materials Used:</strong> ${[...new Set(data.map(row => row.materialName))].length}</p>
+                        </div>
+                    </div>
+                    
+                    <h4>Process Type Distribution</h4>
+                    <div class="grid">
+                        <div class="card" style="border-left: 4px solid #4caf50;">
+                            <h5>Light Process</h5>
+                            <p>${data.filter(row => row.processType === 'Light').length} entries</p>
+                            <p>৳${data.filter(row => row.processType === 'Light').reduce((sum, row) => sum + row.amount, 0).toFixed(2)}</p>
+                        </div>
+                        <div class="card" style="border-left: 4px solid #ff9800;">
+                            <h5>Mid Process</h5>
+                            <p>${data.filter(row => row.processType === 'Mid').length} entries</p>
+                            <p>৳${data.filter(row => row.processType === 'Mid').reduce((sum, row) => sum + row.amount, 0).toFixed(2)}</p>
+                        </div>
+                        <div class="card" style="border-left: 4px solid #f44336;">
+                            <h5>Deep Process</h5>
+                            <p>${data.filter(row => row.processType === 'Deep').length} entries</p>
+                            <p>৳${data.filter(row => row.processType === 'Deep').reduce((sum, row) => sum + row.amount, 0).toFixed(2)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateDatewiseReport(data) {
+            const groupedData = {};
+            data.forEach(row => {
+                if (!groupedData[row.entryDate]) {
+                    groupedData[row.entryDate] = { entries: [], production: 0, amount: 0 };
+                }
+                groupedData[row.entryDate].entries.push(row);
+                groupedData[row.entryDate].production += row.productionQty;
+                groupedData[row.entryDate].amount += row.amount;
+            });
+
+            return `
+                <div class="card" style="border: 2px solid #2196f3;">
+                    <h3>Date-wise Report</h3>
+                    ${Object.keys(groupedData).sort().map(date => `
+                        <div class="card">
+                            <h4>${date}</h4>
+                            <p><strong>Entries:</strong> ${groupedData[date].entries.length}</p>
+                            <p><strong>Production:</strong> ${groupedData[date].production} yards</p>
+                            <p><strong>Total Amount:</strong> ৳${groupedData[date].amount.toFixed(2)}</p>
+                            <p><strong>Parties:</strong> ${[...new Set(groupedData[date].entries.map(e => e.partyName))].join(', ')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function generatePartywiseReport(data) {
+            const groupedData = {};
+            data.forEach(row => {
+                if (!groupedData[row.partyName]) {
+                    groupedData[row.partyName] = { entries: [], production: 0, amount: 0 };
+                }
+                groupedData[row.partyName].entries.push(row);
+                groupedData[row.partyName].production += row.productionQty;
+                groupedData[row.partyName].amount += row.amount;
+            });
+
+            return `
+                <div class="card" style="border: 2px solid #9c27b0;">
+                    <h3>Party-wise Report</h3>
+                    ${Object.keys(groupedData).sort().map(party => `
+                        <div class="card">
+                            <h4>${party}</h4>
+                            <p><strong>Total Entries:</strong> ${groupedData[party].entries.length}</p>
+                            <p><strong>Total Production:</strong> ${groupedData[party].production} yards</p>
+                            <p><strong>Total Amount:</strong> ৳${groupedData[party].amount.toFixed(2)}</p>
+                            <p><strong>Fabric Qualities:</strong> ${[...new Set(groupedData[party].entries.map(e => e.fabricQuality).filter(f => f !== '-'))].join(', ')}</p>
+                            <p><strong>Process Types:</strong> ${[...new Set(groupedData[party].entries.map(e => e.processType).filter(p => p !== '-'))].join(', ')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function generateFabricwiseReport(data) {
+            const groupedData = {};
+            data.forEach(row => {
+                const fabric = row.fabricQuality !== '-' ? row.fabricQuality : 'Unknown';
+                if (!groupedData[fabric]) {
+                    groupedData[fabric] = { entries: [], production: 0, amount: 0 };
+                }
+                groupedData[fabric].entries.push(row);
+                groupedData[fabric].production += row.productionQty;
+                groupedData[fabric].amount += row.amount;
+            });
+
+            return `
+                <div class="card" style="border: 2px solid #ff5722;">
+                    <h3>Fabric Quality-wise Report</h3>
+                    ${Object.keys(groupedData).sort().map(fabric => `
+                        <div class="card">
+                            <h4>${fabric}</h4>
+                            <p><strong>Total Entries:</strong> ${groupedData[fabric].entries.length}</p>
+                            <p><strong>Total Production:</strong> ${groupedData[fabric].production} yards</p>
+                            <p><strong>Total Amount:</strong> ৳${groupedData[fabric].amount.toFixed(2)}</p>
+                            <p><strong>Parties:</strong> ${[...new Set(groupedData[fabric].entries.map(e => e.partyName))].join(', ')}</p>
+                            <p><strong>Average Cost/Yard:</strong> ৳${groupedData[fabric].production > 0 ? (groupedData[fabric].amount / groupedData[fabric].production).toFixed(2) : '0.00'}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function generateProcesswiseReport(data) {
+            const groupedData = {};
+            data.forEach(row => {
+                if (!groupedData[row.processName]) {
+                    groupedData[row.processName] = { entries: [], production: 0, amount: 0, materials: [] };
+                }
+                groupedData[row.processName].entries.push(row);
+                groupedData[row.processName].production += row.productionQty;
+                groupedData[row.processName].amount += row.amount;
+                groupedData[row.processName].materials.push(row.materialName);
+            });
+
+            return `
+                <div class="card" style="border: 2px solid #607d8b;">
+                    <h3>Process-wise Report</h3>
+                    ${Object.keys(groupedData).sort().map(process => `
+                        <div class="card">
+                            <h4>${process}</h4>
+                            <p><strong>Total Entries:</strong> ${groupedData[process].entries.length}</p>
+                            <p><strong>Total Production:</strong> ${groupedData[process].production} yards</p>
+                            <p><strong>Total Amount:</strong> ৳${groupedData[process].amount.toFixed(2)}</p>
+                            <p><strong>Materials Used:</strong> ${[...new Set(groupedData[process].materials)].join(', ')}</p>
+                            <p><strong>Parties:</strong> ${[...new Set(groupedData[process].entries.map(e => e.partyName))].join(', ')}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function generateProcessTypewiseReport(data) {
+            const groupedData = {};
+            ['Light', 'Mid', 'Deep'].forEach(type => {
+                groupedData[type] = { entries: [], production: 0, amount: 0 };
+            });
+            
+            data.forEach(row => {
+                const type = row.processType !== '-' ? row.processType : 'Unknown';
+                if (!groupedData[type]) {
+                    groupedData[type] = { entries: [], production: 0, amount: 0 };
+                }
+                groupedData[type].entries.push(row);
+                groupedData[type].production += row.productionQty;
+                groupedData[type].amount += row.amount;
+            });
+
+            return `
+                <div class="card" style="border: 2px solid #795548;">
+                    <h3>Process Type-wise Report</h3>
+                    ${Object.keys(groupedData).map(type => {
+                        const colorMap = { 'Light': '#4caf50', 'Mid': '#ff9800', 'Deep': '#f44336' };
+                        return `
+                            <div class="card" style="border-left: 4px solid ${colorMap[type] || '#666'};">
+                                <h4>${type} Process</h4>
+                                <p><strong>Total Entries:</strong> ${groupedData[type].entries.length}</p>
+                                <p><strong>Total Production:</strong> ${groupedData[type].production} yards</p>
+                                <p><strong>Total Amount:</strong> ৳${groupedData[type].amount.toFixed(2)}</p>
+                                <p><strong>Average Cost/Yard:</strong> ৳${groupedData[type].production > 0 ? (groupedData[type].amount / groupedData[type].production).toFixed(2) : '0.00'}</p>
+                                <p><strong>Fabric Qualities:</strong> ${[...new Set(groupedData[type].entries.map(e => e.fabricQuality).filter(f => f !== '-'))].join(', ')}</p>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function exportReport() {
+            const data = getFilteredReportData();
+            if (data.length === 0) {
+                alert('No data to export');
+                return;
+            }
+
+            const headers = [
+                'Entry Date', 'Party Name', 'Program Number', 'Shift', 'Fabric Quality', 
+                'Process Type', 'Process Name', 'Factory Overhead (%)', 'Production Quantity (Yards)',
+                'Material Name', 'Rate (৳/kg)', 'Consumption (kg)', 'Amount (৳)', 'Remarks'
+            ];
+
+            const csvRows = [
+                headers.join(','),
+                ...data.map(row => [
+                    row.entryDate, row.partyName, row.programNumber, row.shift, row.fabricQuality,
+                    row.processType, row.processName, row.factoryOverhead, row.productionQty,
+                    row.materialName, row.rate, row.consumption.toFixed(2), row.amount.toFixed(2), row.remarks || ''
+                ].map(field => `"${field.toString().replace(/"/g, '""')}"`).join(','))
+            ];
+
+            const csvContent = csvRows.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${reportFilters.reportType}-report-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function renderReports() {
+            // Get unique values for dropdowns
+            let allData = getFilteredReportData();
+            let fullData = [];
+            appData.savedRecords.forEach(record => {
+                if (record.productionEntries && record.productionEntries.length > 0) {
+                    record.productionEntries.forEach(entry => {
+                        if (entry.materials && entry.materials.length > 0) {
+                            entry.materials.forEach(material => {
+                                fullData.push({
+                                    entryDate: record.entryDate,
+                                    partyName: record.partyName,
+                                    fabricQuality: record.fabricQuality || '-',
+                                    processName: entry.processName,
+                                    processType: record.processType || '-'
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+
+            const uniqueDates = [...new Set(fullData.map(row => row.entryDate))].filter(Boolean).sort();
+            const uniqueParties = [...new Set(fullData.map(row => row.partyName))].filter(Boolean);
+            const uniqueFabricQualities = [...new Set(fullData.map(row => row.fabricQuality))].filter(fq => fq !== '-');
+            const uniqueProcesses = [...new Set(fullData.map(row => row.processName))].filter(Boolean);
+
+            return `
+                <div class="card">
+                    <h2>Production Reports Generator</h2>
+                    
+                    <!-- Report Filters -->
+                    <div class="card" style="background: #f0f8ff; border: 2px solid #4caf50;">
+                        <h3>Report Configuration</h3>
+                        <div class="grid">
+                            <div class="input-group">
+                                <label>Report Type</label>
+                                <select onchange="updateReportFilter('reportType', this.value)">
+                                    <option value="summary" ${reportFilters.reportType === 'summary' ? 'selected' : ''}>Summary Report</option>
+                                    <option value="datewise" ${reportFilters.reportType === 'datewise' ? 'selected' : ''}>Date-wise Report</option>
+                                    <option value="partywise" ${reportFilters.reportType === 'partywise' ? 'selected' : ''}>Party-wise Report</option>
+                                    <option value="fabricwise" ${reportFilters.reportType === 'fabricwise' ? 'selected' : ''}>Fabric Quality-wise Report</option>
+                                    <option value="processwise" ${reportFilters.reportType === 'processwise' ? 'selected' : ''}>Process-wise Report</option>
+                                    <option value="processtypewise" ${reportFilters.reportType === 'processtypewise' ? 'selected' : ''}>Process Type-wise Report</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Date From</label>
+                                <input type="date" value="${reportFilters.dateFrom}" 
+                                       onchange="updateReportFilter('dateFrom', this.value)">
+                            </div>
+                            <div class="input-group">
+                                <label>Date To</label>
+                                <input type="date" value="${reportFilters.dateTo}" 
+                                       onchange="updateReportFilter('dateTo', this.value)">
+                            </div>
+                            <div class="input-group">
+                                <label>Party Name</label>
+                                <select onchange="updateReportFilter('partyName', this.value)">
+                                    <option value="">All Parties</option>
+                                    ${uniqueParties.map(party => 
+                                        `<option value="${party}" ${reportFilters.partyName === party ? 'selected' : ''}>${party}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Fabric Quality</label>
+                                <select onchange="updateReportFilter('fabricQuality', this.value)">
+                                    <option value="">All Fabric Qualities</option>
+                                    ${uniqueFabricQualities.map(fq => 
+                                        `<option value="${fq}" ${reportFilters.fabricQuality === fq ? 'selected' : ''}>${fq}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Process Name</label>
+                                <select onchange="updateReportFilter('processName', this.value)">
+                                    <option value="">All Processes</option>
+                                    ${uniqueProcesses.map(process => 
+                                        `<option value="${process}" ${reportFilters.processName === process ? 'selected' : ''}>${process}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Process Type</label>
+                                <select onchange="updateReportFilter('processType', this.value)">
+                                    <option value="">All Process Types</option>
+                                    <option value="Light" ${reportFilters.processType === 'Light' ? 'selected' : ''}>Light</option>
+                                    <option value="Mid" ${reportFilters.processType === 'Mid' ? 'selected' : ''}>Mid</option>
+                                    <option value="Deep" ${reportFilters.processType === 'Deep' ? 'selected' : ''}>Deep</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>&nbsp;</label>
+                                <button onclick="runReport()" class="btn-success" style="width: 100%; margin-bottom: 10px;">Run Report</button>
+                                <button onclick="clearReportFilters()" class="btn-secondary" style="width: 48%; margin-right: 4%;">Clear Filters</button>
+                                <button onclick="exportReport()" class="btn-warning" style="width: 48%;">Export Report</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>Instructions:</strong> Select report type and filters above, then click "Run Report" to generate the report.
+                    </div>
+
+                    <!-- Generated Report -->
+                    <div id="reportOutput">
+                        ${currentReport ? currentReport : '<div class="alert alert-warning">Click "Run Report" button to generate a report with your selected criteria.</div>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateFilter(field, value) {
+            databaseFilters[field] = value;
+            render();
+        }
+
+        function clearFilters() {
+            databaseFilters = {
+                dateFrom: '',
+                dateTo: '',
+                partyName: '',
+                fabricQuality: '',
+                processType: ''
+            };
+            render();
+        }
+
+        function renderDatabase() {
+            console.log('renderDatabase called'); // Debug log
+            
+            // Flatten the saved records into table rows
+            let tableRows = [];
+            
+            try {
+                appData.savedRecords.forEach(record => {
+                    if (record.productionEntries && record.productionEntries.length > 0) {
+                        record.productionEntries.forEach(entry => {
+                            if (entry.materials && entry.materials.length > 0) {
+                                entry.materials.forEach(material => {
+                                    tableRows.push({
+                                        entryDate: record.entryDate,
+                                        partyName: record.partyName,
+                                        programNumber: record.programNumber,
+                                        shift: record.shift,
+                                        fabricQuality: record.fabricQuality || '-',
+                                        processType: record.processType || '-',
+                                        processName: entry.processName,
+                                        factoryOverhead: record.factoryOverhead,
+                                        productionQty: entry.productionQty,
+                                        materialName: material.name,
+                                        rate: material.rate,
+                                        consumption: material.consumptionQty || 0,
+                                        amount: material.amount || 0,
+                                        remarks: record.remarks
+                                    });
+                                });
+                            } else {
+                                tableRows.push({
+                                    entryDate: record.entryDate,
+                                    partyName: record.partyName,
+                                    programNumber: record.programNumber,
+                                    shift: record.shift,
+                                    fabricQuality: record.fabricQuality || '-',
+                                    processType: record.processType || '-',
+                                    processName: entry.processName,
+                                    factoryOverhead: record.factoryOverhead,
+                                    productionQty: entry.productionQty,
+                                    materialName: '-',
+                                    rate: 0,
+                                    consumption: 0,
+                                    amount: 0,
+                                    remarks: record.remarks
+                                });
+                            }
+                        });
+                    } else {
+                        tableRows.push({
+                            entryDate: record.entryDate,
+                            partyName: record.partyName,
+                            programNumber: record.programNumber,
+                            shift: record.shift,
+                            fabricQuality: record.fabricQuality || '-',
+                            processType: record.processType || '-',
+                            processName: record.processName,
+                            factoryOverhead: record.factoryOverhead,
+                            productionQty: 0,
+                            materialName: '-',
+                            rate: 0,
+                            consumption: 0,
+                            amount: 0,
+                            remarks: record.remarks
+                        });
+                    }
+                });
+
+                // Apply filters
+                const filteredRows = tableRows.filter(row => {
+                    if (databaseFilters.dateFrom && row.entryDate < databaseFilters.dateFrom) return false;
+                    if (databaseFilters.dateTo && row.entryDate > databaseFilters.dateTo) return false;
+                    if (databaseFilters.partyName && row.partyName !== databaseFilters.partyName) return false;
+                    if (databaseFilters.fabricQuality && row.fabricQuality !== databaseFilters.fabricQuality) return false;
+                    if (databaseFilters.processType && row.processType !== databaseFilters.processType) return false;
+                    return true;
+                });
+
+                // Get unique values for filter dropdowns
+                const uniqueParties = [...new Set(tableRows.map(row => row.partyName))].filter(Boolean);
+                const uniqueFabricQualities = [...new Set(tableRows.map(row => row.fabricQuality))].filter(q => q !== '-');
+                const uniqueProcessTypes = [...new Set(tableRows.map(row => row.processType))].filter(pt => pt !== '-');
+
+                return `
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-20">
+                            <h2>Production Database & Records</h2>
+                            <div>
+                                <button onclick="testFunction()" class="btn-secondary">Test Database</button>
+                                <button onclick="exportFilteredData()" class="btn-success">Export Filtered Data</button>
+                                <button onclick="clearAllRecords()" class="btn-danger">Clear All Records</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Filters Section -->
+                        <div class="card" style="background: #e3f2fd; border: 2px solid #2196f3;">
+                            <h3>Database Filters</h3>
+                            <div class="grid">
+                                <div class="input-group">
+                                    <label>Date From</label>
+                                    <input type="date" value="${databaseFilters.dateFrom}" 
+                                           onchange="updateFilter('dateFrom', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Date To</label>
+                                    <input type="date" value="${databaseFilters.dateTo}" 
+                                           onchange="updateFilter('dateTo', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Party Name</label>
+                                    <select onchange="updateFilter('partyName', this.value)">
+                                        <option value="">All Parties</option>
+                                        ${uniqueParties.map(party => 
+                                            `<option value="${party}" ${databaseFilters.partyName === party ? 'selected' : ''}>${party}</option>`
+                                        ).join('')}
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Fabric Quality</label>
+                                    <select onchange="updateFilter('fabricQuality', this.value)">
+                                        <option value="">All Fabric Qualities</option>
+                                        ${uniqueFabricQualities.map(fq => 
+                                            `<option value="${fq}" ${databaseFilters.fabricQuality === fq ? 'selected' : ''}>${fq}</option>`
+                                        ).join('')}
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Process Type</label>
+                                    <select onchange="updateFilter('processType', this.value)">
+                                        <option value="">All Process Types</option>
+                                        ${uniqueProcessTypes.map(pt => 
+                                            `<option value="${pt}" ${databaseFilters.processType === pt ? 'selected' : ''}>${pt}</option>`
+                                        ).join('')}
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>&nbsp;</label>
+                                    <button onclick="clearFilters()" class="btn-secondary">Clear All Filters</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p><strong>${appData.savedRecords.length}</strong> total records | <strong>${filteredRows.length}</strong> entries shown after filters</p>
+                        
+                        ${filteredRows.length === 0 ? 
+                            '<div class="alert alert-info">No records match the current filters. Try adjusting the filter criteria or go to Costing tab to create records.</div>' :
+                            `<div style="overflow-x: auto;">
+                                <table style="min-width: 1400px; font-size: 12px;">
+                                    <thead>
+                                        <tr style="background: #007bff; color: white;">
+                                            <th style="padding: 8px; white-space: nowrap;">Entry Date</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Party Name</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Program Number</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Shift</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Fabric Quality</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Process Type</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Process Name</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Factory Overhead (%)</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Production Qty (Yards)</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Material Name</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Rate (৳/kg)</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Consumption (kg)</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Amount (৳)</th>
+                                            <th style="padding: 8px; white-space: nowrap;">Remarks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${filteredRows.map((row, index) => `
+                                            <tr style="background: ${index % 2 === 0 ? '#f8f9fa' : 'white'};">
+                                                <td style="padding: 6px;">${row.entryDate}</td>
+                                                <td style="padding: 6px;">${row.partyName}</td>
+                                                <td style="padding: 6px;">${row.programNumber}</td>
+                                                <td style="padding: 6px;">${row.shift}</td>
+                                                <td style="padding: 6px; font-weight: bold; color: #2196f3;">${row.fabricQuality}</td>
+                                                <td style="padding: 6px; font-weight: bold; color: ${row.processType === 'Light' ? '#4caf50' : row.processType === 'Mid' ? '#ff9800' : row.processType === 'Deep' ? '#f44336' : '#666'};">${row.processType}</td>
+                                                <td style="padding: 6px;">${row.processName}</td>
+                                                <td style="padding: 6px; text-align: center;">${row.factoryOverhead}%</td>
+                                                <td style="padding: 6px; text-align: right;">${row.productionQty}</td>
+                                                <td style="padding: 6px;">${row.materialName}</td>
+                                                <td style="padding: 6px; text-align: right;">৳${row.rate}</td>
+                                                <td style="padding: 6px; text-align: right;">${row.consumption.toFixed(2)}</td>
+                                                <td style="padding: 6px; text-align: right; font-weight: bold;">৳${row.amount.toFixed(2)}</td>
+                                                <td style="padding: 6px; max-width: 150px; overflow: hidden; text-overflow: ellipsis;">${row.remarks || '-'}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>`
+                        }
+
+                        <!-- Summary Section -->
+                        <div class="mt-20" style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                            <h3>Summary Report (Filtered Data)</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                                <div>
+                                    <strong>Total Records:</strong> ${appData.savedRecords.length}<br>
+                                    <strong>Filtered Entries:</strong> ${filteredRows.length}<br>
+                                    <strong>Total Production:</strong> ${filteredRows.reduce((sum, row) => sum + (row.productionQty || 0), 0)} yards
+                                </div>
+                                <div>
+                                    <strong>Total Amount:</strong> ৳${filteredRows.reduce((sum, row) => sum + (row.amount || 0), 0).toFixed(2)}<br>
+                                    <strong>Unique Parties:</strong> ${[...new Set(filteredRows.map(row => row.partyName))].length}<br>
+                                    <strong>Unique Materials:</strong> ${[...new Set(filteredRows.map(row => row.materialName).filter(name => name !== '-'))].length}
+                                </div>
+                                <div>
+                                    <strong>Fabric Qualities:</strong> ${[...new Set(filteredRows.map(row => row.fabricQuality).filter(fq => fq !== '-'))].length}<br>
+                                    <strong>Light Process:</strong> ${filteredRows.filter(row => row.processType === 'Light').length}<br>
+                                    <strong>Mid Process:</strong> ${filteredRows.filter(row => row.processType === 'Mid').length}<br>
+                                    <strong>Deep Process:</strong> ${filteredRows.filter(row => row.processType === 'Deep').length}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Database render error:', error);
+                return `
+                    <div class="card">
+                        <h2>Database Error</h2>
+                        <div class="alert alert-danger">
+                            Error loading database: ${error.message}<br>
+                            <button onclick="testFunction()" class="btn-secondary">Test Function</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function exportFilteredData() {
+            // Get the filtered table rows (replicating the logic from renderDatabase)
+            let tableRows = [];
+            
+            appData.savedRecords.forEach(record => {
+                if (record.productionEntries && record.productionEntries.length > 0) {
+                    record.productionEntries.forEach(entry => {
+                        if (entry.materials && entry.materials.length > 0) {
+                            entry.materials.forEach(material => {
+                                tableRows.push({
+                                    'Entry Date': record.entryDate,
+                                    'Party Name': record.partyName,
+                                    'Program Number': record.programNumber,
+                                    'Shift': record.shift,
+                                    'Fabric Quality': record.fabricQuality || '-',
+                                    'Process Type': record.processType || '-',
+                                    'Process Name': entry.processName,
+                                    'Factory Overhead (%)': record.factoryOverhead,
+                                    'Production Quantity (Yards)': entry.productionQty,
+                                    'Material Name': material.name,
+                                    'Rate (৳/kg)': material.rate,
+                                    'Consumption (kg)': material.consumptionQty || 0,
+                                    'Amount (৳)': material.amount || 0,
+                                    'Remarks': record.remarks || ''
+                                });
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Apply filters
+            const filteredRows = tableRows.filter(row => {
+                if (databaseFilters.dateFrom && row['Entry Date'] < databaseFilters.dateFrom) return false;
+                if (databaseFilters.dateTo && row['Entry Date'] > databaseFilters.dateTo) return false;
+                if (databaseFilters.partyName && row['Party Name'] !== databaseFilters.partyName) return false;
+                if (databaseFilters.fabricQuality && row['Fabric Quality'] !== databaseFilters.fabricQuality) return false;
+                if (databaseFilters.processType && row['Process Type'] !== databaseFilters.processType) return false;
+                return true;
+            });
+
+            if (filteredRows.length === 0) {
+                alert('No data to export with current filters');
+                return;
+            }
+
+            // Convert to CSV
+            const headers = Object.keys(filteredRows[0]);
+            const csvContent = [
+                headers.join(','),
+                ...filteredRows.map(row => 
+                    headers.map(header => 
+                        `"${(row[header] || '').toString().replace(/"/g, '""')}"`
+                    ).join(',')
+                )
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'production-database-filtered-' + new Date().toISOString().split('T')[0] + '.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function clearAllRecords() {
+            if (!confirm('Delete all saved records?\n\nThis action cannot be undone.')) {
+                return;
+            }
+            
+            appData.savedRecords = [];
+            // Also reset filters
+            databaseFilters = {
+                dateFrom: '',
+                dateTo: '',
+                partyName: '',
+                fabricQuality: '',
+                processType: ''
+            };
+            alert('All records cleared successfully!');
+            render();
+        }
+
+        function renderModals() {
+            let modals = '';
+
+            // Add Process Modal
+            if (showAddProcessModal) {
+                modals += `
+                    <div class="modal">
+                        <div class="modal-content">
+                            <h3>🔧 Add New Process</h3>
+                            <div class="input-group">
+                                <label>Process Name</label>
+                                <input type="text" id="newProcessName" placeholder="Enter process name" 
+                                       onkeypress="if(event.key==='Enter') addProcess()">
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="cancelAddProcess()" class="btn-secondary" style="flex: 1;">Cancel</button>
+                                <button onclick="addProcess()" class="btn-success" style="flex: 1;">Add Process</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add Material Modal
+            if (showAddMaterialModal) {
+                modals += `
+                    <div class="modal">
+                        <div class="modal-content">
+                            <h3>🧪 Add New Raw Material</h3>
+                            <div class="input-group">
+                                <label>Process</label>
+                                <select id="materialProcess">
+                                    <option value="">Select Process</option>
+                                    ${appData.processes.map(process => 
+                                        `<option value="${process}">${process}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Material Name</label>
+                                <input type="text" id="materialName" placeholder="Enter material name">
+                            </div>
+                            <div class="input-group">
+                                <label>Rate (৳/kg)</label>
+                                <input type="number" step="0.01" id="materialRate" placeholder="Enter rate">
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="cancelAddMaterial()" class="btn-secondary" style="flex: 1;">Cancel</button>
+                                <button onclick="addMaterial()" class="btn-success" style="flex: 1;">Add Material</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Add Party Modal
+            if (showAddPartyModal) {
+                modals += `
+                    <div class="modal">
+                        <div class="modal-content">
+                            <h3>➕ Add New Party</h3>
+                            <div class="input-group">
+                                <label>Party Name</label>
+                                <input type="text" id="newPartyName" placeholder="Enter party name" 
+                                       onkeypress="if(event.key==='Enter') addParty()">
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="cancelAddParty()" class="btn-secondary" style="flex: 1;">Cancel</button>
+                                <button onclick="addParty()" class="btn-success" style="flex: 1;">Add Party</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return modals;
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 App starting with in-memory storage...');
+            render();
+            console.log('✅ App initialized successfully');
+            console.log('Data loaded:', {
+                processes: appData.processes.length,
+                materials: Object.keys(appData.materials).length,
+                parties: appData.parties.length,
+                savedRecords: appData.savedRecords.length
+            });
+        });
+    </script>
+</body>
+</html>
